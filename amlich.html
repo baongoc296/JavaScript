@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 3.1.3 - Đổi năm dương lịch sang âm lịch</title>
+</head>
+<body>
+    <h2>Đổi năm dương lịch sang năm âm lịch</h2>
+    <input type="number" id="nam_duong" placeholder="Nhập năm dương lịch">
+    <button onclick="tinhAmLich()">Xem năm âm lịch</button>
+    <p id="ket_qua"></p>
+
+    <script>
+        function tinhAmLich() {
+            let nam = parseInt(document.getElementById("nam_duong").value);
+            if (isNaN(nam)) {
+                document.getElementById("ket_qua").innerText = "Vui lòng nhập năm hợp lệ!";
+                return;
+            }
+
+            let can = "";
+            let chi = "";
+
+            switch (nam % 10) {
+                case 0: can = "Canh"; break;
+                case 1: can = "Tân"; break;
+                case 2: can = "Nhâm"; break;
+                case 3: can = "Quý"; break;
+                case 4: can = "Giáp"; break;
+                case 5: can = "Ất"; break;
+                case 6: can = "Bính"; break;
+                case 7: can = "Đinh"; break;
+                case 8: can = "Mậu"; break;
+                case 9: can = "Kỷ"; break;
+            }
+
+            switch (nam % 12) {
+                case 0: chi = "Thân"; break;
+                case 1: chi = "Dậu"; break;
+                case 2: chi = "Tuất"; break;
+                case 3: chi = "Hợi"; break;
+                case 4: chi = "Tý"; break;
+                case 5: chi = "Sửu"; break;
+                case 6: chi = "Dần"; break;
+                case 7: chi = "Mẹo"; break;
+                case 8: chi = "Thìn"; break;
+                case 9: chi = "Tỵ"; break;
+                case 10: chi = "Ngọ"; break;
+                case 11: chi = "Mùi"; break;
+            }
+
+            document.getElementById("ket_qua").innerText = "Năm âm lịch: " + can + " " + chi;
+        }
+    </script>
+</body>
+</html>

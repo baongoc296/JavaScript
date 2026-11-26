@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 3.2.3 - Tính số ngày trong tháng</title>
+</head>
+<body>
+    <h2>Tính số ngày trong tháng</h2>
+    <input type="number" id="thang" min="1" max="12" placeholder="Nhập tháng (1-12)">
+    <button onclick="tinhSoNgay()">Tính số ngày</button>
+    <h3 id="ket_qua"></h3>
+
+    <script>
+        function tinhSoNgay() {
+            let thang = parseInt(document.getElementById("thang").value);
+            let ketQua = "";
+
+            switch (thang) {
+                case 1:
+                case 3:
+                case 5:
+                case 7:
+                case 8:
+                case 10:
+                case 12:
+                    ketQua = "Tháng " + thang + " có 31 ngày";
+                    break;
+                case 2:
+                    ketQua = "Tháng 2 có 28 hoặc 29 ngày";
+                    break;
+                case 4:
+                case 6:
+                case 9:
+                case 11:
+                    ketQua = "Tháng " + thang + " có 30 ngày";
+                    break;
+                default:
+                    ketQua = "Tháng không hợp lệ! Vui lòng nhập từ 1 đến 12.";
+            }
+
+            document.getElementById("ket_qua").innerText = ketQua;
+        }
+    </script>
+</body>
+</html>
